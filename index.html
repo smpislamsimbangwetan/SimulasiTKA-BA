@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi TKA Bahasa Indonesia SMP Islam Simbang Wetan</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 20px 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .creator {
+            font-size: 14px;
+            font-style: italic;
+        }
+        
+        .info-panel {
+            background-color: #e8f4fc;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #d1e7f5;
+        }
+        
+        .question-counter {
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        
+        .timer {
+            font-weight: bold;
+            color: #d35400;
+        }
+        
+        .question-container {
+            padding: 25px 30px;
+            min-height: 400px;
+        }
+        
+        .question-number {
+            background-color: #1e3c72;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            background-color: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .option:hover {
+            background-color: #e9ecef;
+            border-color: #adb5bd;
+        }
+        
+        .option.selected {
+            background-color: #e1f0ff;
+            border-color: #1e3c72;
+        }
+        
+        .option.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .option.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .option-letter {
+            background-color: #6c757d;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .selected .option-letter {
+            background-color: #1e3c72;
+        }
+        
+        .correct .option-letter {
+            background-color: #28a745;
+        }
+        
+        .incorrect .option-letter {
+            background-color: #dc3545;
+        }
+        
+        .option-text {
+            flex-grow: 1;
+        }
+        
+        .navigation {
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-prev {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-prev:hover {
+            background-color: #5a6268;
+        }
+        
+        .btn-next {
+            background-color: #1e3c72;
+            color: white;
+        }
+        
+        .btn-next:hover {
+            background-color: #152a57;
+        }
+        
+        .btn-submit {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            background-color: #218838;
+        }
+        
+        .result-container {
+            padding: 30px;
+            text-align: center;
+            display: none;
+        }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .score-excellent {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+        }
+        
+        .score-good {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            color: #856404;
+        }
+        
+        .score-poor {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+        }
+        
+        .score-value {
+            font-size: 48px;
+            line-height: 1;
+        }
+        
+        .score-text {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+        
+        .score-details {
+            margin: 30px 0;
+            text-align: left;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .score-details h3 {
+            margin-bottom: 15px;
+            color: #1e3c72;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .btn-restart {
+            background-color: #17a2b8;
+            color: white;
+            margin-top: 20px;
+        }
+        
+        .btn-restart:hover {
+            background-color: #138496;
+        }
+        
+        .question-status {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .status-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .status-unanswered {
+            background-color: #f8f9fa;
+            border: 2px solid #dee2e6;
+            color: #6c757d;
+        }
+        
+        .status-answered {
+            background-color: #1e3c72;
+            color: white;
+        }
+        
+        .status-current {
+            background-color: #ffc107;
+            color: #856404;
+            border: 2px solid #ffc107;
+        }
+        
+        .explanation {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #1e3c72;
+            display: none;
+        }
+        
+        .explanation-title {
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+        
+        .show-explanation {
+            margin-top: 15px;
+            color: #1e3c72;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .info-panel {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+            
+            .question-container {
+                padding: 20px 15px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SIMULASI TKA BAHASA INDONESIA SMP</h1>
+            <div class="subtitle">SMP Islam Simbang Wetan</div>
+            <div class="creator">Oleh: Sigit Setiawan, S.Pd</div>
+        </header>
+        
+        <div class="info-panel">
+            <div class="question-counter">Soal: <span id="current-question">1</span> dari <span id="total-questions">50</span></div>
+            <div class="timer">Waktu: <span id="time">00:00</span></div>
+        </div>
+        
+        <div class="question-container" id="question-container">
+            <!-- Pertanyaan dan pilihan akan dimuat di sini -->
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-prev" id="prev-btn">Sebelumnya</button>
+            <div>
+                <button class="btn btn-next" id="next-btn">Selanjutnya</button>
+                <button class="btn btn-submit" id="submit-btn" style="display: none;">Kumpulkan & Lihat Nilai</button>
+            </div>
+        </div>
+        
+        <div class="question-status" id="question-status">
+            <!-- Status pertanyaan akan dimuat di sini -->
+        </div>
+        
+        <div class="result-container" id="result-container">
+            <!-- Hasil tes akan dimuat di sini -->
+        </div>
+    </div>
+
+    <script>
+        // Data soal
+        const questions = [
+            {
+                number: 1,
+                question: "Kerusakan alam di muka bumi semakin sulit ditahan. Lapisan ozon di Kutub Utara dan Selatan semakin menganga akibat produksi emisi dari kegiatan industri. Disadari atau tidak, kita sudah merasakan akibat dari kerusakan alam tersebut. Kita mengalami hujan hampir sepanjang tahun. Banjir, tanah longsor, dan gagal panen pun terjadi di seluruh pelosok negeri secara silih berganti. Kerusakan lapisan ozon juga berpengaruh terhadap perubahan iklim dan siklus cuaca yang sangat ekstrem. Gagasan utama paragraf tersebut adalah ….",
+                options: [
+                    "masalah kerusakan lapisan ozon di Kutub Utara",
+                    "akibat yang ditimbulkan dari kerusakan lapisan ozon",
+                    "bencana banjir merupakan akibat dari rusaknya lapisan ozon",
+                    "gagal panen terjadi karena pengaruh cuaca ekstrem"
+                ],
+                correctAnswer: 1,
+                explanation: "Gagasan utama paragraf adalah akibat yang ditimbulkan dari kerusakan lapisan ozon, karena sebagian besar kalimat membahas tentang berbagai akibat kerusakan lapisan ozon seperti hujan sepanjang tahun, banjir, tanah longsor, gagal panen, dan perubahan iklim ekstrem."
+            },
+            {
+                number: 2,
+                question: "(1) Semua orangtua tentu berharap agar kelak anaknya menjadi orang sukses. (2) Indikator dari kesuksesan biasanya dilihat dari pekerjaan. (3) Oleh sebab itu, banyak orangtua memilih pendidikan yang tepat agar anaknya dapat bersaing di dunia kerja. (4) Pendidikan yang tepat memang akan membuat peluang kerja pada masa depan semakin terbuka luas. Kalimat utama paragraf tersebut ditandai dengan nomor ...",
+                options: ["1", "2", "3", "4"],
+                correctAnswer: 0,
+                explanation: "Kalimat utama adalah kalimat (1) karena merupakan ide pokok yang dikembangkan oleh kalimat-kalimat berikutnya. Kalimat (2), (3), dan (4) merupakan penjelas dari kalimat pertama."
+            },
+            {
+                number: 3,
+                question: "Teks 1: Ada seekor harimau tinggal di hutan... Penduduk desa berusaha memburu harimau ini, namun mereka selalu gagal. Teks 2: Burung-burung hering mendongakkan kepala... Salah satu burung hering memberanikan diri bertanya. Perbedaan penggunaan bahasa kedua teks tersebut adalah ….",
+                options: [
+                    "Teks 1 : terdapat kata tidak baku. Teks 2 : tidak terdapat kata tidak baku",
+                    "Teks 1 : terdapat kalimat pertentangan. Teks 2 : terdapat kalimat sebab-akibat",
+                    "Teks 1 : menggunakan ungkapan klasik. Teks 2 : menggunakan ungkapan sahari-hari",
+                    "Teks 1 : menggunakan kata bermakna kias. Teks 2 : menggunakan kata bermakna lugas"
+                ],
+                correctAnswer: 3,
+                explanation: "Teks 1 menggunakan kata bermakna kias seperti 'menganga' (untuk lapisan ozon), sedangkan Teks 2 menggunakan kata bermakna lugas dalam mendeskripsikan situasi."
+            },
+            {
+                number: 4,
+                question: "Pakar transportasi [...] bahwa pemerintah lebih baik membangun infrastruktur transportasi laut dan udara karena Indonesia merupakan negara kepulauan. Kata bentukan yang tepat untuk melengkapi kalimat tersebut adalah",
+                options: ["menunjukkan", "menanyakan", "menyarankan", "meningkatkan"],
+                correctAnswer: 2,
+                explanation: "Kata 'menyarankan' paling tepat karena pakar transportasi memberikan usulan atau rekomendasi kepada pemerintah."
+            },
+            {
+                number: 5,
+                question: "Gesang dan Bengawan Solo, itulah legenda. Tetapi, Gesang yang usianya 87 tahun, juga tak kalah mengesankan. Komponis kelahiran 1 Oktober 1917 ini semula bernama Sutadi, karena sakit-sakitan diubah namanya menjadi Gesang Martohartono dengan maksud terus hidup (gesang dalam bahasa Jawa). Ternyata tidak hanya terus hidup, tetapi terus berprestasi. Pada usia yang masih belia, yaitu 17 tahun, ia sudah mampu mencipta lagu. Di sisi lain, meskipun nama dan kariernya melejit, ia tetap mimilih pola hidup sederhana. Keistimewaan tokoh Gesang sesuai kutipan paragraf di atas adalah ...",
+                options: [
+                    "Usia Gesang melebihi 87 tahun.",
+                    "Gesang dan Bengawan Solo merupakan legenda.",
+                    "Prestasi Gesang berubah setelah berganti nama.",
+                    "Pada usia 17 tahun, Gesang sudah mampu mencipta lagu."
+                ],
+                correctAnswer: 3,
+                explanation: "Keistimewaan Gesang yang disebutkan dalam teks adalah pada usia 17 tahun sudah mampu mencipta lagu, yang menunjukkan bakat dan prestasi dini."
+            },
+            {
+                number: 6,
+                question: "Hal positif yang dapat dicontoh dari kehidupan tokoh berdasarkan teks di atas adalah …",
+                options: [
+                    "Umur 87 tahun, Gesang justru mengesankan.",
+                    "Karena sakit-sakitan, ia berganti nama.",
+                    "Ia memilih pola hidup sederhana.",
+                    "Lagu Bengawan Solo ciptaan Gesang sangat melegenda."
+                ],
+                correctAnswer: 2,
+                explanation: "Hal positif yang dapat dicontoh adalah memilih pola hidup sederhana meskipun telah sukses dan terkenal."
+            },
+            {
+                number: 7,
+                question: "(1) Fenomena bus tololet tengah menjadi isu hangat yang mendunia. (2) Rupanya, hal itu menarik perhatian semua kalangan. (3) Bahkan Menteri Perhubungan, Karya Sumadi berencana menggelar kompetensi bunyi klakson tololet. (4) Lomba ini akan dikreasikan dengan musik lainnya bagi bus-bus atau truk-truk pengangkut barang. (1) Fenomena ini merupakan bagian dari kreativitas masyarakat. (2) Ini bisa menjadi daya tarik agar masyarakat menyenangi kembali bus angkutan umum. (3) Pemerintah tidak melarang terkait dengan tololet. (4) Namun, pemerintah mengimbau agar hal itu dilakukan secara aman. Ide pokok paragraf kedua teks tersebut adalah …",
+                options: [
+                    "tidak ada pelarangan tololet",
+                    "tololet proses kreatif masyarakat",
+                    "imbauan pemerintah atas tololet",
+                    "bus angkutan umum digemari masyarakat"
+                ],
+                correctAnswer: 1,
+                explanation: "Ide pokok paragraf kedua adalah 'tololet proses kreatif masyarakat' karena kalimat pertama langsung menyatakan fenomena ini merupakan bagian dari kreativitas masyarakat."
+            },
+            {
+                number: 8,
+                question: "Kalimat utama paragraf pertama ditandai nomor …",
+                options: ["(1)", "(2)", "(3)", "(4)"],
+                correctAnswer: 0,
+                explanation: "Kalimat utama paragraf pertama adalah kalimat (1) karena menjadi gagasan pokok yang dikembangkan oleh kalimat-kalimat berikutnya."
+            },
+            {
+                number: 9,
+                question: "[...] digital di depan ruang dingin vaksin menunjukkan angka 3 derajat celcius. Angka tersebut tergolong normal bagi ratusan ribu vaksin di dalamnya. Vaksin-vaksin tergolong sensitive beku sehingga suhu di dalam cold room harus stabil antara 3—8 derajat celcius. Istilah yang tepat untuk melengkapi teks tersebut adalah",
+                options: ["inkubator", "proyektor", "stetoskop", "termometer"],
+                correctAnswer: 3,
+                explanation: "Istilah yang tepat adalah 'termometer' karena alat tersebut digunakan untuk mengukur suhu."
+            },
+            {
+                number: 10,
+                question: "Demam berdarah dengu banyak berjangkit di daerah tropis dan subtropis di seluruh belahan dunia. Asia menempati urutan pertama dalam jumlah korban tiap tahun. Hal ini mungkin dipengaruhi oleh curah hujan di Asia yang sangat tinggi terutama di Asia Timur dan Selatan. Jumlah penderitanya tiap tahun meningkat, hampir 95% menyerang anak di bawah usia 15 tahun. Simpulan bacaan tersebut adalah …",
+                options: [
+                    "Demam berdarah dengu banyak menyerang anak-anak di bawah usia 15 tahun.",
+                    "Demam berdarah dengu banyak menyerang anak-anak di bawah usia 15 tahun di Asia Timur dan Selatan saja.",
+                    "Demam berdarah dengu banyak menyerang anak-anak rata-rata berusia 15 tahun di daerah tropis dan subtropics.",
+                    "Demam berdarah dengu banyak menyerang anak-anak di bawah usia 15 tahun di daerah tropis dan subtropis."
+                ],
+                correctAnswer: 3,
+                explanation: "Simpulan yang tepat mencakup semua informasi penting: penyakit DBD menyerang daerah tropis/subtropis, dan 95% penderitanya anak di bawah 15 tahun."
+            },
+            {
+                number: 11,
+                question: "Pernyataan yang berupa keunggulan pada teks tersebut ditandai dengan nomor …",
+                options: ["(1)", "(2)", "(3)", "(4)"],
+                correctAnswer: 1,
+                explanation: "Pernyataan yang berupa keunggulan biasanya menunjukkan kelebihan atau hal positif dari suatu produk, dalam konteks ini adalah buku."
+            },
+            {
+                number: 12,
+                question: "Rumusan simpulan pada teks tersebut adalah…",
+                options: [
+                    "Satu-satunya kritik terhadap buku adalah pada label.",
+                    "Buku ini cocok untuk memotivasi orang yang ingin menjadi penulis.",
+                    "Berkat ketekunannya jejak perjuangan penulis ini menjadi sukses.",
+                    "Semua pengalaman N. Mursidi ditulis dalam buku Tidur Berbantal Koran."
+                ],
+                correctAnswer: 1,
+                explanation: "Simpulan yang tepat merangkum tujuan dan manfaat buku secara keseluruhan."
+            },
+            {
+                number: 13,
+                question: "Bu Ratna pun menghukum kami. Kami disuruh membuat karangan dengan tema 'Dampak Buruk Menyontek'. Kami juga mengerjakan soal ulangan yang lain lagi untuk mengganti yang Sebelumnya. Selesai ulangan penggantian Aku merenung, Aku menyadari kesalahanku. Ternyata, membantu seseorang haruslah dengan Cara yang benar. Tidak asal membantu. Alih alih membantu,yang Ada Malah kena hukuman. Kutipan teks tersebut merupakan alur bagian … .",
+                options: ["Peleraian.", "Perumitan.", "Pengenalan.", "Penyelesaian."],
+                correctAnswer: 3,
+                explanation: "Kutipan tersebut menunjukkan penyelesaian konflik dimana tokoh menyadari kesalahannya dan mendapatkan hikmah dari pengalaman tersebut."
+            },
+            {
+                number: 14,
+                question: "Makna simbol petir di siang bolong pada kutipan cerpen tersebut adalah....",
+                options: ["merasa sedih", "merasa bingung", "sangat terkejut", "merasa heran"],
+                correctAnswer: 2,
+                explanation: "Ungkapan 'petir di siang bolong' merupakan metafora untuk menggambarkan kejadian yang sangat mengejutkan atau di luar dugaan."
+            },
+            {
+                number: 15,
+                question: "Petunjuk Membuat Roti Manis: (1) Larutkan gula dan garam dalam air! (2) Masukkan susu bubuk dalam tepung yang sudah disediakan! (3) Campurkan semuanya beserta ragi pengembang dalam air! (4) [....] (5) Masukkan margarine dan kocoklah sampai adonan mengembang! Kalimat yang tepat untuk melengkapi petunjuk tersebut adalah ...",
+                options: [
+                    "Oleskan margarine pada tempat secara keseluruhan!",
+                    "Tambahkan sedikit air dan aduk sampai merata!",
+                    "Cairkan sedikit margarine dan masukkan dalam adonan!",
+                    "Satukan adonan pertama sampai ketiga!"
+                ],
+                correctAnswer: 3,
+                explanation: "Kalimat yang tepat untuk melengkapi petunjuk adalah 'Satukan adonan pertama sampai ketiga!' karena langkah sebelumnya adalah mencampur bahan-bahan secara terpisah, kemudian perlu disatukan sebelum menambahkan margarine."
+            },
+            {
+                number: 16,
+                question: "Susunan petunjuk yang tepat berdasarkan kalimat-kalimat tersebut adalah ....",
+                options: [
+                    "(2), (4), (5), (1), (3)",
+                    "(2), (5), (1), (4), (3)",
+                    "(5), (1), (4), (3), (2)",
+                    "(5), (3), (4), (1), (2)"
+                ],
+                correctAnswer: 1,
+                explanation: "Urutan yang logis untuk menanam pohon pisang adalah: siapkan lubang, isi dengan pupuk, diamkan, masukkan bibit, lalu timbun dan siram."
+            },
+            {
+                number: 17,
+                question: "Pohon salak banyak berduri. Anjing berkais di tepi gua. Kawan gelak mudah dicari. [....] Larik yang tepat untuk melengkapi pantun tersebut adalah ...",
+                options: [
+                    "Teman menangis jarang bersua",
+                    "Dari mana puisi melayang",
+                    "Dagang berurai air mata",
+                    "Mandi berurai bunga melati"
+                ],
+                correctAnswer: 0,
+                explanation: "Pantun memiliki struktur a-b-a-b. Larik terakhir harus sesuai dengan rima dan tema yang berkaitan dengan persahabatan atau perasaan."
+            },
+            {
+                number: 18,
+                question: "Pertanyaan yang jawabannya sesuai dengan isi paragraf pertama adalah",
+                options: [
+                    "Ada berapa jenis komponen lingkungan?",
+                    "Apa saja manfaat lingkungan bagi manusia?",
+                    "Bagaimana lingkungan mempengaruhi manusia?",
+                    "Mengapa lingkungan terus mengalami kerusakan?"
+                ],
+                correctAnswer: 1,
+                explanation: "Paragraf pertama membahas tentang manfaat lingkungan bagi manusia, termasuk sebagai tempat hidup, sumber makanan, dan sumber energi."
+            },
+            {
+                number: 19,
+                question: "Pernyataan yang sesuai dengan paragraf kedua tersebut adalah",
+                options: [
+                    "Lingkungan abiotik adalah unsur lingkungan hidup yang terdiri atas benda-benda tidak hidup.",
+                    "Lingkungan adalah sesuatu yang ada di sekitar manusia yang mempunyai kehidupan manusia baik langsung atau tidak langsung.",
+                    "Dampak terhadap lingkungan muncul karena manusia cenderung mengambil sumber daya alam dan lingkungan secara berlebihan.",
+                    "Lingkungan sosial adalah lingkungan yang dibuat oleh manusia yang merupakan sistem nilai, gagasan, dan keyakinan dalam perilaku sebagai makhluk hidup"
+                ],
+                correctAnswer: 2,
+                explanation: "Pernyataan ini sesuai dengan isi paragraf kedua yang membahas tentang dampak lingkungan akibat eksploitasi berlebihan."
+            },
+            {
+                number: 20,
+                question: "Makna dampak dalam teks tersebut adalah",
+                options: ["persoalan", "pengaruh", "penyebab", "permasalahan"],
+                correctAnswer: 1,
+                explanation: "Dalam konteks lingkungan, 'dampak' berarti pengaruh atau efek yang ditimbulkan oleh suatu tindakan atau kejadian."
+            },
+            {
+                number: 21,
+                question: "Kalimat yang tepat untuk melengkapi kutipan surat pembaca tersebut adalah …",
+                options: [
+                    "Kami siap kok membantu merawatnya. Asal ada jalinan kerja sama yang jelas.",
+                    "Apakah tidak ada petugas yang menangani lagi jalur hijau dan taman tersebut? Terus terang kami merasa terganggu. Terima kasih.",
+                    "Melalui surat pembaca ini, kami mohon kepada dinas pertamanan dan dinas kebersihan untuk merawat kembali dan membersihkan setiap hari taman dan jalur hijau tersebut. Terima kasih.",
+                    "Kalau memang tidak mau lagi merawatnya, dibuang saja sisa-sisa pagar besi dan dimatikan saja pohon-pohonnya. Sekali lagi tolong pada instansi terkait agar peduli pada keluhan kami. Terima kasih"
+                ],
+                correctAnswer: 2,
+                explanation: "Kalimat yang tepat untuk melengkapi surat pembaca adalah yang berisi permohonan secara sopan dan jelas kepada instansi terkait."
+            },
+            {
+                number: 22,
+                question: "Rangkuman bacaan tersebut adalah …",
+                options: [
+                    "Kerugian nelayan tradisional terjadi akibat penangkapan ilegal. Akibatnya berdampak pada kemerosotan hasil tangkapan.",
+                    "BBM tidak perlu dinaikkan. Itu sebabnya pemerintah mengoptimalkan sumber daya perikanan dan sarana prasarananya.",
+                    "Penangkapan ikan ilegal dapat mengancam stok perikanan. Oleh karena itu, pemerintah harus mengoptimalkan sumber daya perikanan.",
+                    "Kerugian nelayan tradisional berdampak pada kemerosotan hasil tangkapan. Oleh karena itu, harga BBM tidak perlu naik."
+                ],
+                correctAnswer: 2,
+                explanation: "Rangkuman yang tepat mencakup masalah (penangkapan ilegal) dan solusi (pengoptimalan sumber daya perikanan oleh pemerintah)."
+            },
+            {
+                number: 23,
+                question: "Teks tersebut akan padu dengan menghilangkan kalimat.",
+                options: ["(2)", "(3)", "(4)", "(5)"],
+                correctAnswer: 3,
+                explanation: "Kalimat (4) 'Harga gas setiap bulan naik' tidak terkait langsung dengan kalimat-kalimat lainnya yang membahas tentang penggunaan gas untuk berbagai kebutuhan."
+            },
+            {
+                number: 24,
+                question: "Isi teks pidato yang tepat sesuai kegiatan tersebut adalah ...",
+                options: [
+                    "Harapan kami, untuk mencegah bahaya banjir dan tanah longsor kita bersama-sama dapat menjaga kelestarian hutan. Hutan menjadi tanggung jawab kita.",
+                    "Di hari yang berbahagia ini, kita dapat berkumpul bersama dalam rangka Persami yang terselenggara berkat kerja sama Pramuka dengan kementrian lingkungan hidup.",
+                    "Oleh sebab itu, marilah kita bersama-sama mencegah penebangan hutan secara liar. Kita jaga lingkungan kita jangan sampai rusak. Kerusakan hutan akan merugikan bagi diri kita.",
+                    "Tidak disangkal bahwa hutan melindungi hidup kita. Salah satu fungsi hutan adalah melindungi tanah dari bahaya longsor. Dengan pelestarian hutan, penyerapan oleh air berlangsung dengan sempurna, bencana banjir dapat dicegah."
+                ],
+                correctAnswer: 3,
+                explanation: "Isi pidato yang tepat untuk pembukaan Persami dengan tema lingkungan hidup adalah yang menjelaskan fungsi hutan dan pentingnya pelestarian lingkungan."
+            },
+            {
+                number: 25,
+                question: "Hal yang patut diteladani dari tokoh tersebut adalah …",
+                options: [
+                    "Belajar melukis sejak kecil.",
+                    "Sudah menghasilkan empat macam karya.",
+                    "Mengajak anaknya untuk berseni dan berbisnis",
+                    "Cermat dalam membaca peluang bisnis dari hobinya"
+                ],
+                correctAnswer: 3,
+                explanation: "Hal yang paling patut diteladani adalah kecermatan dalam membaca peluang bisnis dari hobi yang ditekuni."
+            },
+            {
+                number: 26,
+                question: "Penggunaan tanda baca yang tidak tepat pada kalimat tersebut adalah …",
+                options: [
+                    "titik dua (:)",
+                    "koma ( , ) setelah kata Sarpan",
+                    "koma ( , ) setelah kata Pekalongan",
+                    "titik (.)"
+                ],
+                correctAnswer: 0,
+                explanation: "Penggunaan titik dua setelah 'Ayahnya' tidak tepat karena tidak diikuti oleh keterangan atau daftar. Seharusnya menggunakan koma."
+            },
+            {
+                number: 27,
+                question: "Makna kata memasukkan pada kalimat tersebut adalah…",
+                options: ["membicarakan", "mengusulkan", "membawakan", "mendaftarkan"],
+                correctAnswer: 3,
+                explanation: "Dalam konteks lomba, 'memasukkan nama' berarti mendaftarkan atau mengikutsertakan seseorang."
+            },
+            {
+                number: 28,
+                question: "Kata yang tepat untuk melengkapi teks tersebut adalah …",
+                options: ["mengolaborasi", "mengintervensi", "mengeksploitasi", "mensinkronisasi"],
+                correctAnswer: 1,
+                explanation: "Kata yang tepat adalah 'mengintervensi' yang berarti campur tangan atau mempengaruhi keputusan orang lain."
+            },
+            {
+                number: 29,
+                question: "Makna simbol masih banyak jalan ke Roma pada teks tersebut adalah …",
+                options: [
+                    "untuk menyelesaikan dengan segala cara",
+                    "banyak cara untuk menyelesaikan persoalan",
+                    "banyak alat yang digunakan untuk mengerjakan masalah",
+                    "menuju ke tempat tertentu banyak jalan yang digunakan"
+                ],
+                correctAnswer: 1,
+                explanation: "Ungkapan 'masih banyak jalan ke Roma' bermakna masih banyak alternatif atau cara lain untuk menyelesaikan suatu masalah."
+            },
+            {
+                number: 30,
+                question: "Nilai moral yang terdapat pada teks tersebut adalah ….",
+                options: [
+                    "selalau mengikuti nasihat orang tua",
+                    "membantu mencari anak temannya yang hilang",
+                    "memberi bantuan kepada orang yang sedang bermasalah",
+                    "mengarahkan anak untuk kuliah dengan jurusan yang jelas masa depannya"
+                ],
+                correctAnswer: 2,
+                explanation: "Nilai moral yang menonjol adalah sikap Ricko yang membantu Anjar yang sedang bermasalah dengan menawarkan bantuan melalui Om Yansen."
+            },
+            {
+                number: 31,
+                question: "Sebab terjadinya konflik pada teks tersebut adalah ...",
+                options: [
+                    "Robert berhenti kuliah.",
+                    "Robert lebih menyukai musik.",
+                    "Ricko menghubungi Om Yansen.",
+                    "Anjar menyekolahkan Robert di Surabaya."
+                ],
+                correctAnswer: 0,
+                explanation: "Konflik terjadi karena Robert berhenti kuliah, yang membuat harapan Anjar agar Robert meneruskan perusahaan menjadi pupus."
+            },
+            {
+                number: 32,
+                question: "Tokoh utama pada teks cerita tersebut adalah …",
+                options: ["Anjar", "Ricko", "Robert", "Om Yansen"],
+                correctAnswer: 0,
+                explanation: "Tokoh utama adalah Anjar karena cerita berpusat pada masalah yang dihadapinya dan perasaannya."
+            },
+            {
+                number: 33,
+                question: "Kata yang tidak tepat pada kalimat tersebut adalah",
+                options: ["aktivitas", "lumpuh", "berangsur", "hilang"],
+                correctAnswer: 1,
+                explanation: "Kata 'lumpuh' kurang tepat digunakan untuk aktivitas perekonomian, pendidikan, dan pemerintahan. Kata yang lebih tepat adalah 'terhambat' atau 'terganggu'."
+            },
+            {
+                number: 34,
+                question: "Kalimat yang tidak efektif adalah …",
+                options: ["(1)", "(2)", "(3)", "(4)"],
+                correctAnswer: 3,
+                explanation: "Kalimat (4) tidak efektif karena mengandung pleonasme (pemborosan kata): 'paling sangat menjengelkan sekali'. Seharusnya cukup 'sangat menjengkelkan' atau 'paling menjengkelkan'."
+            },
+            {
+                number: 35,
+                question: "Paragraf tersebut akan padu dengan menghilangkan kalimat …",
+                options: ["(2)", "(3)", "(4)", "(5)"],
+                correctAnswer: 0,
+                explanation: "Kalimat (2) 'Hutan banyak yang terbakar pada musim kemarau' tidak selaras dengan kalimat-kalimat lainnya yang membahas tentang fungsi hutan sebagai penghasil oksigen dan penyerap karbondioksida."
+            },
+            {
+                number: 36,
+                question: "Istilah yang tepat untuk melengkapi kalimat tersebut adalah",
+                options: ["residu", "limbah", "polutan", "karbondioksid"],
+                correctAnswer: 2,
+                explanation: "Istilah yang tepat adalah 'polutan' yang berarti zat atau bahan yang menyebabkan polusi."
+            },
+            {
+                number: 37,
+                question: "Kalimat yang tidak efektif adalah...",
+                options: ["(1)", "(2)", "(3)", "(4)"],
+                correctAnswer: 1,
+                explanation: "Kalimat (2) tidak efektif karena memiliki struktur kalimat yang tidak logis. Seharusnya: 'Kepala PMI Cabang Jakarta Timur memberikan arahan dari atas podium.'"
+            },
+            {
+                number: 38,
+                question: "Perbaikan penggunaan huruf kapital yang terdapat dalam paragraf di atas adalah ....",
+                options: [
+                    "laskar pelangi menjadi Laskar Pelangi",
+                    "Andrea Hirata menjadi andrea hirata",
+                    "best seller menjadi Best Seller",
+                    "novel terjemahan menjadi Novel Terjemahan"
+                ],
+                correctAnswer: 0,
+                explanation: "Judul film 'laskar pelangi' harus ditulis dengan huruf kapital pada setiap kata (kecuali kata depan dan kata sambung yang tidak di awal judul), menjadi 'Laskar Pelangi'."
+            },
+            {
+                number: 39,
+                question: "Perbaikan kalimat tersebut agar menjadi kalimat efektif dengan tepat adalah ....",
+                options: [
+                    "meletakan kata mewabah setelah kata penyakit",
+                    "memindakan kata sudah sebelum kata sangat",
+                    "menghilangkan kata mewabah dan sekali",
+                    "menempelkan kata sudah dan banyak sebelum kata korban"
+                ],
+                correctAnswer: 2,
+                explanation: "Kalimat tersebut mengandung pleonasme (pemborosan kata): 'sudah mewabah sangat banyak sekali'. Perbaikannya dengan menghilangkan 'mewabah' dan 'sekali', menjadi: 'Menurut berita di surat kabar, korban penyakit flu burung sudah sangat banyak.'"
+            },
+            {
+                number: 40,
+                question: "Perbaikan pilihan kata bercetak miring yang tepat adalah ....",
+                options: [
+                    "tim, tugas, penderitaan",
+                    "tim, praktik, penderita",
+                    "kelompok, praktik, penderitaan",
+                    "kelompok, tugas, menderita"
+                ],
+                correctAnswer: 1,
+                explanation: "Perbaikan yang tepat: 'group' menjadi 'tim', 'ujicoba' menjadi 'praktik' (atau 'pelaksanaan tugas'), 'menderitanya rakyat' menjadi 'penderitaan rakyat' atau 'rakyat yang menderita'."
+            },
+            {
+                number: 41,
+                question: "Bukti latar tempat dalam kutipan cerpen tersebut terdapat pada kalimat nomor ....",
+                options: ["(3)", "(4)", "(5)", "(6)"],
+                correctAnswer: 3,
+                explanation: "Bukti latar tempat terdapat pada kalimat (6): 'Lalu saya ke tempat menyimpan kendaraan ayah' yang menunjukkan lokasi kejadian."
+            },
+            {
+                number: 42,
+                question: "Konflik yang terdapat pada kutipan cerpen tersebut adalah ....",
+                options: [
+                    "Sekelebat bayangan mencurigakan.",
+                    "Kecurigaan kepada seseorang.",
+                    "Tindakan yang tidak terpuji.",
+                    "Kewaspadaan yang berlebihan."
+                ],
+                correctAnswer: 1,
+                explanation: "Konflik yang muncul adalah kecurigaan kepada seseorang (Darmin) yang diduga telah melakukan tindakan tidak terpuji."
+            },
+            {
+                number: 43,
+                question: "Amanat pada kutipan cerpen tersebut adalah ....",
+                options: [
+                    "Membantu orang yang ditimpa masalah",
+                    "Memaafkan kesalahan orang lain dengan ikhlas.",
+                    "Jangan menyimpan barang tidak pada tempatnya",
+                    "Jangan menuduh kalau tidak ada bukti, tapi boleh saja waspada."
+                ],
+                correctAnswer: 3,
+                explanation: "Amanat yang dapat diambil adalah pentingnya memiliki bukti sebelum menuduh seseorang, namun tetap perlu waspada terhadap hal-hal yang mencurigakan."
+            },
+            {
+                number: 44,
+                question: "Alasan penggunaan kata yang tidak tepat dalam kalimat tersebut adalah.",
+                options: [
+                    "kata tidak baku",
+                    "pemborosan kata",
+                    "penggunaan kata khusus",
+                    "penggunaan bahasa sehari-hari"
+                ],
+                correctAnswer: 1,
+                explanation: "Kalimat tersebut mengandung pemborosan kata (pleonasme): 'sangat senang sekali'. Seharusnya cukup 'sangat senang' atau 'senang sekali'."
+            },
+            {
+                number: 45,
+                question: "Bukti watak Dodi tegas ditandai dengan nomor ....",
+                options: ["(1) dan (3)", "(1) dan (5)", "(2) dan (4)", "(2) dan (5)"],
+                correctAnswer: 1,
+                explanation: "Watak Dodi yang tegas terlihat pada kalimat (1) saat memberi instruksi yang jelas dan kalimat (5) saat menegaskan tanggung jawab bersama."
+            },
+            {
+                number: 46,
+                question: "Suasana yang tergambar pada kutipan drama tersebut adalah ....",
+                options: ["menyedihkan", "menyenangkan", "mengharukan", "menegangkan"],
+                correctAnswer: 3,
+                explanation: "Suasana menegangkan tergambar dari percakapan tentang keadaan kritis ayah, perbedaan pendapat tentang tindakan medis, dan emosi yang tinggi dari para tokoh."
+            },
+            {
+                number: 47,
+                question: "Perbaikan tanda baca yang tepat kalimat tersebut adalah....",
+                options: [
+                    "Bawaiah; beras, kacang, tanah ikan asin, dan, sayur-mayur besok pagi.",
+                    "Bawalah beras, kacang tanah, ikan asin, dan sayur-mayur besok pagi.",
+                    "Bawa]ah beras: kacang tanah, ikan asin dan, sayur mayur besok pagi.",
+                    "Bawaiah: betas, kacang tanah, ikan asin, dan, sayur..mayur besok pagi."
+                ],
+                correctAnswer: 1,
+                explanation: "Perbaikan tanda baca yang tepat: menghilangkan titik dua setelah 'Bawalah', menggunakan koma untuk memisahkan item dalam daftar, dan menghilangkan koma setelah 'dan'."
+            },
+            {
+                number: 48,
+                question: "Alasan ketidaktepatan penggunaan tanda baca pada kalimat tersebut adalah...",
+                options: [
+                    "tanda seru (!) tersebut digunakan untuk mengakhiri kalimat tanya",
+                    "tanda titik (.) untuk mengakhiri kalimat berita",
+                    "tanda petik dua ('...') untuk kalimat langsung",
+                    "tanda petik dua ('...') bukan untuk kalimat langsung"
+                ],
+                correctAnswer: 0,
+                explanation: "Ketidaktepatan penggunaan tanda baca adalah penggunaan tanda seru (!) untuk mengakhiri kalimat tanya. Seharusnya menggunakan tanda tanya (?)."
+            },
+            {
+                number: 49,
+                question: "Alasan kesalahan penggunaan huruf kapital pada kalimat pertama adalah",
+                options: [
+                    "nama jabatan yang tidak diikuti nama orang",
+                    "nama khas geografi yang mengiringi jabatan",
+                    "nama pejabat yang ditulis sebagai kata kedua",
+                    "nama jabatan yang dapat menaikkan status sosial"
+                ],
+                correctAnswer: 0,
+                explanation: "Kesalahan penggunaan huruf kapital pada kata 'Bupati' karena nama jabatan yang tidak diikuti nama orang seharusnya tidak ditulis dengan huruf kapital di awal kata."
+            },
+            {
+                number: 50,
+                question: "Bukti latar waktu sore hari pada kutipan cerpen tersebut terdapat pada kalimat bernomor ….",
+                options: ["(1)", "(2)", "(3)", "(4)"],
+                correctAnswer: 2,
+                explanation: "Bukti latar waktu sore hari terdapat pada kalimat (3): 'Garis yang mengantar matahari menuju peristirahatan' yang menggambarkan matahari terbenam."
+            }
+        ];
+
+        // Variabel state aplikasi
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let score = 0;
+        let timeElapsed = 0;
+        let timerInterval;
+        let testCompleted = false;
+
+        // Elemen DOM
+        const questionContainer = document.getElementById('question-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const currentQuestionSpan = document.getElementById('current-question');
+        const totalQuestionsSpan = document.getElementById('total-questions');
+        const timeSpan = document.getElementById('time');
+        const questionStatus = document.getElementById('question-status');
+        const resultContainer = document.getElementById('result-container');
+
+        // Fungsi untuk memulai timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeElapsed++;
+                const minutes = Math.floor(timeElapsed / 60);
+                const seconds = timeElapsed % 60;
+                timeSpan.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Fungsi untuk menghentikan timer
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        // Fungsi untuk menampilkan pertanyaan
+        function displayQuestion(index) {
+            const question = questions[index];
+            currentQuestionSpan.textContent = index + 1;
+            
+            let optionsHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            
+            question.options.forEach((option, i) => {
+                let optionClass = 'option';
+                if (userAnswers[index] === i) {
+                    optionClass += ' selected';
+                }
+                if (testCompleted && userAnswers[index] === i) {
+                    if (i === question.correctAnswer) {
+                        optionClass += ' correct';
+                    } else {
+                        optionClass += ' incorrect';
+                    }
+                } else if (testCompleted && i === question.correctAnswer) {
+                    optionClass += ' correct';
+                }
+                
+                optionsHTML += `
+                    <div class="${optionClass}" data-index="${i}">
+                        <div class="option-letter">${letters[i]}</div>
+                        <div class="option-text">${option}</div>
+                    </div>
+                `;
+            });
+            
+            let explanationHTML = '';
+            if (testCompleted) {
+                explanationHTML = `
+                    <div class="explanation" style="display: block;">
+                        <div class="explanation-title">Pembahasan:</div>
+                        <div>${question.explanation}</div>
+                    </div>
+                `;
+            }
+            
+            questionContainer.innerHTML = `
+                <div class="question-number">${question.number}</div>
+                <div class="question-text">${question.question}</div>
+                <div class="options-container">${optionsHTML}</div>
+                ${explanationHTML}
+                ${!testCompleted ? '<div class="show-explanation" id="show-explanation" style="display: none;">Tampilkan pembahasan</div>' : ''}
+            `;
+            
+            // Tambahkan event listener ke setiap opsi
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    if (!testCompleted) {
+                        selectOption(parseInt(this.getAttribute('data-index')));
+                    }
+                });
+            });
+            
+            // Event listener untuk tombol tampilkan pembahasan
+            if (!testCompleted) {
+                const showExplanationBtn = document.getElementById('show-explanation');
+                if (showExplanationBtn) {
+                    showExplanationBtn.addEventListener('click', function() {
+                        const explanation = document.querySelector('.explanation');
+                        if (explanation) {
+                            if (explanation.style.display === 'none' || explanation.style.display === '') {
+                                explanation.style.display = 'block';
+                                this.textContent = 'Sembunyikan pembahasan';
+                            } else {
+                                explanation.style.display = 'none';
+                                this.textContent = 'Tampilkan pembahasan';
+                            }
+                        }
+                    });
+                    
+                    // Tampilkan tombol jika jawaban sudah dipilih
+                    if (userAnswers[index] !== null) {
+                        showExplanationBtn.style.display = 'block';
+                    }
+                }
+            }
+            
+            // Perbarui status tombol navigasi
+            updateNavigationButtons();
+            updateQuestionStatus();
+        }
+
+        // Fungsi untuk memilih opsi jawaban
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestionIndex] = optionIndex;
+            
+            // Tampilkan tombol pembahasan
+            const showExplanationBtn = document.getElementById('show-explanation');
+            if (showExplanationBtn) {
+                showExplanationBtn.style.display = 'block';
+            }
+            
+            displayQuestion(currentQuestionIndex);
+        }
+
+        // Fungsi untuk memperbarui tombol navigasi
+        function updateNavigationButtons() {
+            prevBtn.style.display = currentQuestionIndex > 0 ? 'block' : 'none';
+            
+            if (currentQuestionIndex < questions.length - 1) {
+                nextBtn.style.display = 'block';
+                submitBtn.style.display = 'none';
+            } else {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'block';
+            }
+        }
+
+        // Fungsi untuk memperbarui status pertanyaan
+        function updateQuestionStatus() {
+            questionStatus.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                let statusClass = 'status-dot status-unanswered';
+                if (userAnswers[index] !== null) {
+                    statusClass = 'status-dot status-answered';
+                }
+                if (index === currentQuestionIndex) {
+                    statusClass = 'status-dot status-current';
+                }
+                
+                const dot = document.createElement('div');
+                dot.className = statusClass;
+                dot.textContent = index + 1;
+                dot.addEventListener('click', () => {
+                    if (!testCompleted || index === currentQuestionIndex) {
+                        currentQuestionIndex = index;
+                        displayQuestion(currentQuestionIndex);
+                    }
+                });
+                
+                questionStatus.appendChild(dot);
+            });
+        }
+
+        // Fungsi untuk menghitung skor
+        function calculateScore() {
+            score = 0;
+            questions.forEach((question, index) => {
+                if (userAnswers[index] === question.correctAnswer) {
+                    score++;
+                }
+            });
+            return score;
+        }
+
+        // Fungsi untuk menampilkan hasil
+        function displayResults() {
+            stopTimer();
+            testCompleted = true;
+            
+            const finalScore = calculateScore();
+            const percentage = (finalScore / questions.length) * 100;
+            
+            let scoreCircleClass = 'score-circle';
+            if (percentage >= 80) {
+                scoreCircleClass += ' score-excellent';
+            } else if (percentage >= 60) {
+                scoreCircleClass += ' score-good';
+            } else {
+                scoreCircleClass += ' score-poor';
+            }
+            
+            let detailsHTML = '';
+            questions.forEach((question, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === question.correctAnswer;
+                const answerText = userAnswer !== null ? question.options[userAnswer] : '-';
+                const correctAnswerText = question.options[question.correctAnswer];
+                
+                detailsHTML += `
+                    <div class="detail-item">
+                        <div>Soal ${index + 1}</div>
+                        <div style="color: ${isCorrect ? '#28a745' : '#dc3545'}">
+                            ${isCorrect ? 'Benar' : 'Salah'}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            resultContainer.innerHTML = `
+                <div class="${scoreCircleClass}">
+                    <div class="score-value">${finalScore}/${questions.length}</div>
+                    <div class="score-text">${percentage.toFixed(1)}%</div>
+                </div>
+                
+                <div class="score-details">
+                    <h3>Detail Jawaban:</h3>
+                    ${detailsHTML}
+                </div>
+                
+                <button class="btn btn-restart" id="restart-btn">Ulangi Tes</button>
+            `;
+            
+            resultContainer.style.display = 'block';
+            document.querySelector('.navigation').style.display = 'none';
+            document.querySelector('.question-status').style.display = 'none';
+            
+            // Event listener untuk tombol ulang tes
+            document.getElementById('restart-btn').addEventListener('click', restartTest);
+        }
+
+        // Fungsi untuk mengulang tes
+        function restartTest() {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            score = 0;
+            timeElapsed = 0;
+            testCompleted = false;
+            
+            resultContainer.style.display = 'none';
+            document.querySelector('.navigation').style.display = 'flex';
+            document.querySelector('.question-status').style.display = 'flex';
+            
+            timeSpan.textContent = '00:00';
+            startTimer();
+            displayQuestion(currentQuestionIndex);
+        }
+
+        // Event listener untuk tombol navigasi
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion(currentQuestionIndex);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion(currentQuestionIndex);
+            }
+        });
+
+        submitBtn.addEventListener('click', () => {
+            if (confirm("Apakah Anda yakin ingin mengumpulkan jawaban? Setelah dikumpulkan, Anda tidak dapat mengubah jawaban.")) {
+                displayResults();
+            }
+        });
+
+        // Inisialisasi aplikasi
+        function init() {
+            totalQuestionsSpan.textContent = questions.length;
+            startTimer();
+            displayQuestion(currentQuestionIndex);
+        }
+
+        // Jalankan aplikasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
